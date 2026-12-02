@@ -17,4 +17,13 @@ public class SeguimientoGrafo {
     }
 
     public boolean existe(Usuario usuario) { return adyacencias.containsKey(usuario); }
+
+    public boolean eliminarUsuario(Usuario usuario) {
+        if (!existe(usuario)) return false;
+        adyacencias.remove(usuario);
+        for (List<Usuario> seguidos : adyacencias.values()) {
+            seguidos.remove(usuario);
+        }
+        return true;
+    }
 }
