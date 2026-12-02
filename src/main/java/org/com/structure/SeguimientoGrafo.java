@@ -15,4 +15,6 @@ public class SeguimientoGrafo {
         adyacencias.put(usuario, new ArrayList<>());
         return true;
     }
+
+    public boolean existe(Usuario usuario) { return adyacencias.containsKey(usuario); }
 }
