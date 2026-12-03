@@ -70,4 +70,38 @@ public class ArbolComunidades {
         if (n == null || n.getPadre() == null) return null;
         return n.getPadre().getDato();
     }
+
+    public int nivel(String id) {
+        Nodo n = buscarNodo(id);
+        if (n == null) return -1;
+        int nivel = 0;
+        while (n.getPadre() != null) {
+            n = n.getPadre();
+            nivel++;
+        }
+        return nivel;
+    }
+
+    public int altura() { return alturaDesde(raiz); }
+
+    public int altura(String id) {
+        Nodo n = buscarNodo(id);
+        return n == null ? -1 : alturaDesde(n);
+    }
+
+    private int alturaDesde(Nodo nodo) {
+        int max = 0;
+        for (Nodo hijo : nodo.getHijos()) {
+            max = Math.max(max, 1 + alturaDesde(hijo));
+        }
+        return max;
+    }
+
+    public int totalNodos() { return contar(raiz); }
+
+    private int contar(Nodo n) {
+        int total = 1;
+        for (Nodo h : n.getHijos()) total += contar(h);
+        return total;
+    }
 }
