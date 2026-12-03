@@ -2,7 +2,9 @@ package org.com.structure;
 
 import org.com.model.Comunidad;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 
 public class ArbolComunidades {
 
@@ -103,5 +105,28 @@ public class ArbolComunidades {
         int total = 1;
         for (Nodo h : n.getHijos()) total += contar(h);
         return total;
+    }
+
+    public List<Comunidad> recorridoProfundidad() {
+        List<Comunidad> orden = new ArrayList<>();
+        preorden(raiz, orden);
+        return orden;
+    }
+
+    private void preorden(Nodo n, List<Comunidad> orden) {
+        orden.add(n.getDato());
+        for (Nodo h : n.getHijos()) preorden(h, orden);
+    }
+
+    public List<Comunidad> recorridoPorNiveles() {
+        List<Comunidad> orden = new ArrayList<>();
+        Queue<Nodo> cola = new LinkedList<>();
+        cola.add(raiz);
+        while (!cola.isEmpty()) {
+            Nodo actual = cola.poll();
+            orden.add(actual.getDato());
+            cola.addAll(actual.getHijos());
+        }
+        return orden;
     }
 }
