@@ -73,6 +73,23 @@ public class SeguimientoGrafo {
         return nivel;
     }
 
+    public static List<Usuario> recorrerDFS(SeguimientoGrafo grafo, Usuario inicio) {
+        List<Usuario> orden = new ArrayList<>();
+        if (!grafo.existe(inicio)) return orden;
+        Set<Usuario> visitados = new HashSet<>();
+        visitar(grafo, inicio, visitados, orden);
+        return orden;
+    }
+
+    private static void visitar(SeguimientoGrafo grafo, Usuario actual, Set<Usuario> visitados, List<Usuario> orden) {
+        visitados.add(actual);
+        orden.add(actual);
+        for (Usuario vecino : grafo.seguidosPor(actual)) {
+            if (!visitados.contains(vecino)) {
+                visitar(grafo, vecino, visitados, orden);
+            }
+        }
+    }
 
     public boolean sigueA(Usuario a, Usuario b) {
         return existe(a) && adyacencias.get(a).contains(b);
