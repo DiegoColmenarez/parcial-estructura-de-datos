@@ -63,4 +63,13 @@ public class SeguimientoGrafo {
 
     public int gradoEntrada(Usuario usuario) { return seguidoresDe(usuario).size(); }
 
+    public List<Usuario> usuarios() { return new ArrayList<>(adyacencias.keySet()); }
+
+    public int totalUsuarios() { return adyacencias.size(); }
+
+    public int totalConexiones() {
+        int total = 0;
+        for (List<Usuario> list : adyacencias.values()) total += list.size();
+        return total;
+    }
 }
