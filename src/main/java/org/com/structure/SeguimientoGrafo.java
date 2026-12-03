@@ -1,10 +1,8 @@
 package org.com.structure;
 
 import org.com.model.Usuario;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+
+import java.util.*;
 
 public class SeguimientoGrafo {
 
@@ -54,6 +52,27 @@ public class SeguimientoGrafo {
         }
         return resultado;
     }
+
+    public static Map<Usuario, Integer> recorrer(SeguimientoGrafo grafo, Usuario inicio) {
+        Map<Usuario, Integer> nivel = new LinkedHashMap<>();
+        if (!grafo.existe(inicio)) return nivel;
+
+        Queue<Usuario> cola = new LinkedList<>();
+        nivel.put(inicio, 0);
+        cola.add(inicio);
+
+        while (!cola.isEmpty()) {
+            Usuario actual = cola.poll();
+            for (Usuario vecino : grafo.seguidosPor(actual)) {
+                if (!nivel.containsKey(vecino)) {
+                    nivel.put(vecino, nivel.get(actual) + 1);
+                    cola.add(vecino);
+                }
+            }
+        }
+        return nivel;
+    }
+
 
     public boolean sigueA(Usuario a, Usuario b) {
         return existe(a) && adyacencias.get(a).contains(b);
