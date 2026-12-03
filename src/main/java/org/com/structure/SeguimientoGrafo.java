@@ -44,4 +44,14 @@ public class SeguimientoGrafo {
         if (!existe(usuario)) return new ArrayList<>();
         return new ArrayList<>(adyacencias.get(usuario));
     }
+
+    public List<Usuario> seguidoresDe(Usuario usuario) {
+        List<Usuario> resultado = new ArrayList<>();
+        for (Map.Entry<Usuario, List<Usuario>> usuarioListEntry : adyacencias.entrySet()) {
+            if (usuarioListEntry.getValue().contains(usuario)){
+                resultado.add(usuarioListEntry.getKey());
+            }
+        }
+        return resultado;
+    }
 }
