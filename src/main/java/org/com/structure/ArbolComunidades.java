@@ -1,6 +1,8 @@
 package org.com.structure;
 
 import org.com.model.Comunidad;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ArbolComunidades {
 
@@ -12,4 +14,60 @@ public class ArbolComunidades {
 
     public Nodo getRaiz() { return raiz; }
 
+    public boolean insertar(String idPadre, Comunidad nueva) {
+        Nodo padre = buscarNodo(idPadre);
+        if (padre == null) return false;
+        if (buscarNodo(nueva.getId()) != null) return false;
+        Nodo nodo = new Nodo(nueva);
+        nodo.setPadre(padre);
+        padre.getHijos().add(nodo);
+        return true;
+    }
+
+    public Nodo buscarNodo(String id) {
+        return buscarDesde(raiz, id);
+    }
+
+    public Comunidad buscar(String id) {
+        Nodo n = buscarNodo(id);
+        return n == null ? null : n.getDato();
+    }
+
+    private Nodo buscarDesde(Nodo actual, String id) {
+        if (actual.getDato().getId().equals(id)) return actual;
+        for (Nodo hijo : actual.getHijos()) {
+            Nodo encontrado = buscarDesde(hijo, id);
+            if (encontrado != null) return encontrado;
+        }
+        return null;
+    }
+
+    public boolean modificarNombre(String id, String nuevoNombre) {
+        Nodo n = buscarNodo(id);
+        if (n == null) return false;
+        n.getDato().setNombre(nuevoNombre);
+        return true;
+    }
+
+    public boolean eliminar(String id) {
+        Nodo n = buscarNodo(id);
+        if (n == null || n == raiz) return false;
+        if (!n.esHoja()) return false;
+        n.getPadre().getHijos().remove(n);
+        n.setPadre(null);
+        return true;
+    }
+
+    public List<Comunidad> hijos(String id) {
+        List<Comunidad> resultado = new ArrayList<>();
+        Nodo n = buscarNodo(id);
+        if (n != null) for (Nodo h : n.getHijos()) resultado.add(h.getDato());
+        return resultado;
+    }
+
+    public Comunidad padre(String id) {
+        Nodo n = buscarNodo(id);
+        if (n == null || n.getPadre() == null) return null;
+        return n.getPadre().getDato();
+    }
 }
