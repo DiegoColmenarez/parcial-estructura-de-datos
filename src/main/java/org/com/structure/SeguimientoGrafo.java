@@ -35,4 +35,9 @@ public class SeguimientoGrafo {
         return true;
     }
 
+    public boolean dejarDeSeguir(Usuario a, Usuario b) {
+        if (!existe(a)) return false;
+        return adyacencias.get(a).remove(b);
+    }
+
 }
