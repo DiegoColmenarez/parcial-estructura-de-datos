@@ -54,4 +54,13 @@ public class SeguimientoGrafo {
         }
         return resultado;
     }
+
+    public boolean sigueA(Usuario a, Usuario b) {
+        return existe(a) && adyacencias.get(a).contains(b);
+    }
+
+    public int gradoSalida(Usuario usuario) { return seguidosPor(usuario).size(); }
+
+    public int gradoEntrada(Usuario usuario) { return seguidoresDe(usuario).size(); }
+
 }
