@@ -1,6 +1,7 @@
 package org.com.structure;
 
 import org.com.model.Comunidad;
+import org.com.model.Usuario;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -128,5 +129,26 @@ public class ArbolComunidades {
             cola.addAll(actual.getHijos());
         }
         return orden;
+    }
+
+    public boolean agregarMiembro(String idComunidad, Usuario usuario) {
+        Comunidad c = buscar(idComunidad);
+        return c != null && c.agregarMiembro(usuario);
+    }
+
+    public List<Comunidad> comunidadesDe(Usuario usuario) {
+        List<Comunidad> resultado = new ArrayList<>();
+        for (Comunidad c : recorridoProfundidad()) {
+            if (c.tieneMiembro(usuario)) resultado.add(c);
+        }
+        return resultado;
+    }
+
+    public List<Comunidad> comunidadesCompartidas(Usuario a, Usuario b) {
+        List<Comunidad> resultado = new ArrayList<>();
+        for (Comunidad c : recorridoProfundidad()) {
+            if (c.tieneMiembro(a) && c.tieneMiembro(b)) resultado.add(c);
+        }
+        return resultado;
     }
 }
