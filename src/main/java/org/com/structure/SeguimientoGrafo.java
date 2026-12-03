@@ -26,4 +26,13 @@ public class SeguimientoGrafo {
         }
         return true;
     }
+
+    public boolean seguir(Usuario a, Usuario b) {
+        if (!existe(a) || !existe(b)) return false;
+        if (a.equals(b)) return false;
+        if (adyacencias.get(a).contains(b)) return false;
+        adyacencias.get(a).add(b);
+        return true;
+    }
+
 }
