@@ -53,7 +53,7 @@ public class SeguimientoGrafo {
         return resultado;
     }
 
-    public static Map<Usuario, Integer> recorrer(SeguimientoGrafo grafo, Usuario inicio) {
+    public static Map<Usuario, Integer> recorrerBFS(SeguimientoGrafo grafo, Usuario inicio) {
         Map<Usuario, Integer> nivel = new LinkedHashMap<>();
         if (!grafo.existe(inicio)) return nivel;
 
