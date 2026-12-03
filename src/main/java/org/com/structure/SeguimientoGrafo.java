@@ -40,4 +40,8 @@ public class SeguimientoGrafo {
         return adyacencias.get(a).remove(b);
     }
 
+    public List<Usuario> seguidosPor(Usuario usuario) {
+        if (!existe(usuario)) return new ArrayList<>();
+        return new ArrayList<>(adyacencias.get(usuario));
+    }
 }
